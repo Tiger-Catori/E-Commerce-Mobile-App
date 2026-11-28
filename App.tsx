@@ -1,12 +1,15 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import AppTextComponent from './src/components/texts/AppText';
+import AppSaveViewComponent from './src/components/views/AppSaveView';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <AppSaveViewComponent style={styles.container}>
+      <AppTextComponent variant='medium'>Hello World!</AppTextComponent>
+      <AppTextComponent variant='bold'>Hello World!</AppTextComponent>
       <StatusBar style="auto" />
-    </View>
+    </AppSaveViewComponent>
   );
 }
 
