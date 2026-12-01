@@ -5,12 +5,13 @@ import SignInScreenComponent from './src/screens/auth/SignInScreen';
 import SignUpScreenComponent from './src/screens/auth/SignUpScreen';
 import AuthStackComponent from './src/navigation/AuthStack';
 import { NavigationContainer } from '@react-navigation/native';
+import MainAppStackComponent from './src/navigation/MainAppStack';
 
 export default function App() {
   return (
     <SafeAreaProvider>
       <NavigationContainer>
-        <AuthStackComponent/>
+        <MainAppStackComponent/>
       </NavigationContainer>
     </SafeAreaProvider>
   );

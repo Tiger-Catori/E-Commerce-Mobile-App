@@ -48,7 +48,7 @@ const SignInScreen = () => {
         title="Login"
         style={styles.loginButton}
         textColor={AppColors.white}
-        onPress={() => { }}
+        onPress={() => navigation.navigate("MainAppBottomTabs")}
       />
       <AppButtonComponent
         title="Sign Up"
