@@ -11,6 +11,7 @@ import { AppColors } from "../../styles/colors";
 
 // 1. Import your SVG component directly
 import MavelloLogo from "../../assets/images/MavelloLogo";
+import { useNavigation } from "@react-navigation/native";
 
 const SignUpScreenComponent = () => {
   return (
@@ -23,6 +24,7 @@ const SignUpScreen = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
+  const navigation = useNavigation()
 
   return (
     <AppSaveViewComponent style={styles.container}>
@@ -58,7 +60,7 @@ const SignUpScreen = () => {
         title="Go To Sign In"
         style={styles.signInButton}
         textColor={AppColors.accentColor1}
-        onPress={() => {}}
+        onPress={() => navigation.navigate("SignInScreen")}
       />
     </AppSaveViewComponent>
   )
