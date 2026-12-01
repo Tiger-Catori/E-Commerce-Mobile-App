@@ -1,11 +1,11 @@
-
 import { StyleSheet, TextStyle, TouchableOpacity, ViewStyle } from "react-native";
 import { s, vs } from "react-native-size-matters";
 import AppTextComponent from "../texts/AppText";
 import { AppColors } from "../../styles/colors";
+import { FC } from "react";
 
 // Intermediate component
-const AppButtonComponent = ({
+const AppButtonComponent: FC<AppButtonProps> = ({
   onPress,
   title,
   backgroundColor = AppColors.primary,
@@ -30,6 +30,7 @@ const AppButtonComponent = ({
 export default AppButtonComponent;
 
 interface AppButtonProps {
+  onPress: () => void;
   title: string;
   backgroundColor?: string;
   textColor?: string;
@@ -39,52 +40,36 @@ interface AppButtonProps {
 }
 
 // Actual button implementation
-const AppButton = ({
+const AppButton: React.FC<AppButtonProps> = ({
   onPress,
   title,
-  backgroundColor,
-  textColor,
+  backgroundColor = AppColors.primary,
+  textColor = AppColors.white,
   style,
   styleTitle,
-  disabled,
+  disabled = false
 }) => {
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.8}
+      style={[styles.button, { backgroundColor: disabled ? AppColors.disabledGray : backgroundColor }, style]}
       disabled={disabled}
-      style={[
-        styles.button,
-        {
-          backgroundColor: disabled
-            ? AppColors.disabledGray
-            : backgroundColor,
-        },
-        style,
-      ]}
     >
-      <AppTextComponent
-        style={[
-          styles.textTitle,
-          { color: textColor },
-          styleTitle,
-        ]}
-        variant="bold"
-      >
+      <AppTextComponent style={[styles.textTitle, { color: textColor }, styleTitle]} variant="bold">
         {title}
       </AppTextComponent>
     </TouchableOpacity>
   );
 };
-
 const styles = StyleSheet.create({
   button: {
     width: "100%",
     height: vs(40),
     justifyContent: "center",
     alignItems: "center",
-    borderRadius: s(25),
-    alignSelf: "center",
+    borderRadius: s(5),
+    alignSelf: "center"
   },
   textTitle: {
     fontSize: s(16),

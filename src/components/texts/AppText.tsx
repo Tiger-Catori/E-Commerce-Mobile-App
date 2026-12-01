@@ -1,4 +1,3 @@
-
 import React, { FC } from "react";
 import {
   StyleSheet,
@@ -12,7 +11,6 @@ import { s } from "react-native-size-matters";
 const AppTextComponent: FC<AppTextProps> = ({
   children,
   style,
-  onPress,
   variant = "medium",
   ...rest
 }) => {
@@ -20,7 +18,6 @@ const AppTextComponent: FC<AppTextProps> = ({
     <AppText
       children={children}
       style={style}
-      onPress={onPress}
       variant={variant}
       {...rest}
     />
@@ -36,19 +33,9 @@ interface AppTextProps extends TextProps {
 }
 
 // Actual text implementation
-const AppText: FC<AppTextProps> = ({
-  children,
-  style,
-  onPress,
-  variant = "medium",
-  ...rest
-}) => {
+const AppText :FC<AppTextProps> = ({ children, style, variant = "medium", ...rest }) => {
   return (
-    <Text
-      {...rest}
-      onPress={onPress}
-      style={[styles[variant], style]}
-    >
+    <Text {...rest} style={[styles[variant], style]}>
       {children}
     </Text>
   );

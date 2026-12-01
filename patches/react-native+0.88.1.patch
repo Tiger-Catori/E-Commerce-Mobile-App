@@ -1,0 +1,42 @@
+diff --git a/node_modules/react-native/Libraries/Utilities/deepFreezeAndThrowOnMutationInDev.js b/node_modules/react-native/Libraries/Utilities/deepFreezeAndThrowOnMutationInDev.js
+index 1005f39..4d91ff9 100644
+--- a/node_modules/react-native/Libraries/Utilities/deepFreezeAndThrowOnMutationInDev.js
++++ b/node_modules/react-native/Libraries/Utilities/deepFreezeAndThrowOnMutationInDev.js
+@@ -27,6 +27,7 @@
+  * Freezing the object and adding the throw mechanism is expensive and will
+  * only be used in DEV.
+  */
++
+ function deepFreezeAndThrowOnMutationInDev<T extends {...} | Array<unknown>>(
+   object: T,
+ ): T {
+@@ -52,16 +53,22 @@ function deepFreezeAndThrowOnMutationInDev<T extends {...} | Array<unknown>>(
+       /* $FlowFixMe[invalid-this-arg] Error exposed after fixing this typing
+        * unsoundness in flow */
+       if (hasOwnProperty.call(object, key)) {
+-        Object.defineProperty(object, key, {
+-          get: identity.bind(null, object[key]),
+-        });
+-        Object.defineProperty(object, key, {
+-          set: throwOnImmutableMutation.bind(null, key),
+-        });
++        try {
++          Object.defineProperty(object, key, {
++            configurable: true,
++            get: identity.bind(null, object[key]),
++          });
++          Object.defineProperty(object, key, {
++            configurable: true,
++            set: throwOnImmutableMutation.bind(null, key),
++          });
++        } catch (e) {
++          // Ignore the error in development for non-configurable properties
++        }
+       }
+     }
+ 
+-    Object.freeze(object);
++    //Object.freeze(object);
+     Object.seal(object);
+ 
+     for (let i = 0; i < keys.length; i++) {

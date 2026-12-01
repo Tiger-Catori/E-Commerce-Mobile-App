@@ -6,5 +6,8 @@ export const AppColors = {
   background: '#f6f6f6',
   disabledGray: '#d3d3d3',
   blueGray: '#e6e8ea',
-  medGray: '#939393'
+  medGray: '#939393',
+  borderColor: '#ccc',
+  accentColor1: '#072aa9',
+  accentColor2: '#f3817e'
 }
