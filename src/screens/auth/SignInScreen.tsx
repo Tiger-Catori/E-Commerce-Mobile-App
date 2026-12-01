@@ -73,6 +73,7 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: s(16),
     marginBottom: vs(15),
+    color: AppColors.accentColor1
   },
   loginButton: {
     backgroundColor: AppColors.accentColor1,
