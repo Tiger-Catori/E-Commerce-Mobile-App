@@ -16,7 +16,7 @@ export default AppSaveViewComponent;
 
 interface AppSaveViewProps {
   children: ReactNode,
-  style: ViewStyle
+  style?: ViewStyle
 }
 
 const AppSaveView: FC<AppSaveViewProps> = ({ children, style }) => {

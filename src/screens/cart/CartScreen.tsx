@@ -1,4 +1,6 @@
 import { StyleSheet, View, Text } from "react-native";
+import AppSaveViewComponent from "../../components/views/AppSaveView";
+import HomeHeaderComponent from "../../components/headers/HomeHeader";
 
 const CartScreenComponent = () => {
   return (
@@ -9,9 +11,9 @@ export default CartScreenComponent;
 
 const CartScreen = () => {
   return (
-    <View>
-      <Text>CartScreen</Text>
-    </View>
+    <AppSaveViewComponent>
+      <HomeHeaderComponent/>
+    </AppSaveViewComponent>
   )
 }
 

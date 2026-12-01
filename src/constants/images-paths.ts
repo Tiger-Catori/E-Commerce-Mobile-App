@@ -1,3 +1,3 @@
 export const IMAGES = {
-    // appLogo: require("../assets/images/MavelloLogo")
+    appLogo: require("../assets/images/MavelloLogo")
 }

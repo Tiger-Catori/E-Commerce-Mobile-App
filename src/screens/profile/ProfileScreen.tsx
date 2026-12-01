@@ -1,4 +1,6 @@
 import { StyleSheet, View, Text } from "react-native";
+import AppSaveViewComponent from "../../components/views/AppSaveView";
+import HomeHeaderComponent from "../../components/headers/HomeHeader";
 
 const ProfileScreenComponent = () => {
   return (
@@ -9,9 +11,9 @@ export default ProfileScreenComponent;
 
 const ProfileScreen = () => {
   return (
-    <View>
-      <Text>ProfileScreen</Text>
-    </View>
+    <AppSaveViewComponent>
+      <HomeHeaderComponent/>
+    </AppSaveViewComponent>
   )
 }
 

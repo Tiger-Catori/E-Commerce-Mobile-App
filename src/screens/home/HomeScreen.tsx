@@ -1,4 +1,6 @@
 import { StyleSheet, View, Text } from "react-native";
+import HomeHeaderComponent from "../../components/headers/HomeHeader";
+import AppSaveViewComponent from "../../components/views/AppSaveView";
 
 const HomeScreenComponent = () => {
   return (
@@ -9,9 +11,10 @@ export default HomeScreenComponent;
 
 const HomeScreen = () => {
   return (
-    <View>
+    <AppSaveViewComponent>
+      <HomeHeaderComponent />
       <Text>HomeScreen</Text>
-    </View>
+    </AppSaveViewComponent>
   )
 }
 
