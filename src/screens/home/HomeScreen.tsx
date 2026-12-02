@@ -1,8 +1,10 @@
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View, Text, FlatList } from "react-native";
 import HomeHeaderComponent from "../../components/headers/HomeHeader";
 import AppSaveViewComponent from "../../components/views/AppSaveView";
-import {s} from 'react-native-size-matters'
+import {vs, s} from 'react-native-size-matters'
 import { AppFonts } from "../../styles/fonts";
+import ProductCardComponent from "../../components/cards/ProductCard";
+import { products } from "../../data/products";
 
 const HomeScreenComponent = () => {
   return (
@@ -15,20 +17,41 @@ const HomeScreen = () => {
   return (
     <AppSaveViewComponent>
       <HomeHeaderComponent />
-      <Text style={styles.heading}>HomeScreen</Text>
-      <Text style={styles.body}>HomeScreen</Text>
-      <Text style={styles.body}>HomeScreen</Text>
+      <FlatList
+        numColumns={2}
+        data={products}
+        keyExtractor={(item) => item.id.toString()}
+        columnWrapperStyle={styles.flatlistStyle}
+        contentContainerStyle={styles.flatlistStyle2}
+        renderItem={({ item }) => (
+          <ProductCardComponent
+            imageURL={item.imageURL}
+            title={item.title}
+            price={item.price}
+            onAddToCartPress={() => {}}
+          />
+        )}
+      />
     </AppSaveViewComponent>
   )
 }
 
 const styles = StyleSheet.create({
   heading: {
-    fontSize: 24,
-    fontFamily: AppFonts.MontserratSemiBold, // Much safer!
+    fontSize: vs(14),
+    fontFamily: AppFonts.MontserratSemiBold,
   },
   body: {
-    fontSize: 16,
+    fontSize: vs(10),
     fontFamily: AppFonts.MontserratRegular,
+  },
+  flatlistStyle: {
+    justifyContent: 'space-between',
+  },
+  flatlistStyle2: {
+    paddingHorizontal: s(10),
+    paddingTop: vs(10),    // 10 margin at the top
+    paddingBottom: vs(10), // 10 margin at the bottom
+    rowGap: vs(10),        // 10 gap between the rows
   }
 })
