@@ -1,13 +1,21 @@
-import { StyleSheet, Text, View } from 'react-native';
-import FlashMessage, { showMessage } from 'react-native-flash-message';
+import { ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import SignInScreenComponent from './src/screens/auth/SignInScreen';
-import SignUpScreenComponent from './src/screens/auth/SignUpScreen';
-import AuthStackComponent from './src/navigation/AuthStack';
 import { NavigationContainer } from '@react-navigation/native';
 import MainAppStackComponent from './src/navigation/MainAppStack';
+import { useFonts } from 'expo-font';
+
+// Importing fonts from the new file
+import { customFonts } from './src/styles/fonts';
 
 export default function App() {
+
+  // Pass the combined object directly
+  const [fontsLoaded] = useFonts(customFonts);
+
+  if (!fontsLoaded) {
+    return <ActivityIndicator size={'large'}/>
+  }
+
   return (
     <SafeAreaProvider>
       <NavigationContainer>

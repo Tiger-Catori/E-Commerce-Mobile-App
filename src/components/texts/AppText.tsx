@@ -6,6 +6,8 @@ import {
   TextStyle,
 } from "react-native";
 import { s } from "react-native-size-matters";
+import { AppFonts } from "../../styles/fonts";
+import { AppColors } from "../../styles/colors";
 
 // Intermediate component
 const AppTextComponent: FC<AppTextProps> = ({
@@ -44,12 +46,12 @@ const AppText :FC<AppTextProps> = ({ children, style, variant = "medium", ...res
 const styles = StyleSheet.create({
   bold: {
     fontSize: s(18),
-    color: "#000",
-    fontWeight: "bold",
+    color: AppColors.black,
+    fontFamily: AppFonts.MontserratBold
   },
   medium: {
     fontSize: s(16),
-    color: "#000",
-    fontWeight: "400",
+    color: AppColors.black,
+    fontFamily: AppFonts.MontserratRegular
   },
 });
