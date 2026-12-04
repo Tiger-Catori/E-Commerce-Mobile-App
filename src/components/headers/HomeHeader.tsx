@@ -18,7 +18,7 @@ const HomeHeader = () => {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: s(-35),
+    marginTop: s(0),
     backgroundColor: AppColors.white,
     alignItems: 'center',
     justifyContent: 'center',

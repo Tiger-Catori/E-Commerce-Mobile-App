@@ -1,39 +1,47 @@
-import { Platform, StatusBar, StyleSheet, View, ViewStyle } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { AppColors } from "../../styles/colors";
-import { ReactNode, FC } from "react";
-import { IS_Android } from "../../constants/constants";
 
-const AppSaveViewComponent: FC<AppSaveViewProps>  = ({children, style}) => {
-  return (
-    <AppSaveView
-      children={children}
-      style={style}
-    />
-  )
-}
-export default AppSaveViewComponent;
+import { StyleSheet, View, ViewStyle } from "react-native";
+import { ReactNode, FC } from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AppColors } from "../../styles/colors";
 
 interface AppSaveViewProps {
-  children: ReactNode,
-  style?: ViewStyle
+  children: ReactNode;
+  style?: ViewStyle;
 }
 
-const AppSaveView: FC<AppSaveViewProps> = ({ children, style }) => {
+const AppSaveViewComponent: FC<AppSaveViewProps> = ({
+  children,
+  style,
+}) => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={[styles.container, style]}>{children}</View>
-    </SafeAreaView>
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: insets.top,
+          paddingLeft: insets.left,
+          paddingRight: insets.right
+          // paddingBottom: insets.bottom
+        },
+      ]}
+    >
+      <View style={[styles.content, style]}>
+        {children}
+      </View>
+    </View>
   );
 };
 
+export default AppSaveViewComponent;
+
 const styles = StyleSheet.create({
-  safeArea: {
+  container: {
     flex: 1,
     backgroundColor: AppColors.white,
-    paddingTop: IS_Android ? StatusBar.currentHeight || 0 : 0,
   },
-  container: {
+  content: {
     flex: 1,
   },
 });

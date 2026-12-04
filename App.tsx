@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 
 // Importing fonts from the new file
 import { customFonts } from './src/styles/fonts';
+import { StatusBar } from 'expo-status-bar';
 
 export default function App() {
 
@@ -18,8 +19,9 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="dark" />
       <NavigationContainer>
-        <MainAppStackComponent/>
+        <MainAppStackComponent />
       </NavigationContainer>
     </SafeAreaProvider>
   );

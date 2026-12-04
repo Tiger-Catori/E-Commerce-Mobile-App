@@ -1,6 +1,8 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import AuthStackComponent from "./AuthStack";
 import MainAppBottomTabsComponent from "./MainAppBottomTabs";
+import { StyleSheet } from "react-native";
+import { AppColors } from "../styles/colors";
 
 const Stack = createStackNavigator()
 
@@ -14,6 +16,7 @@ export default MainAppStackComponent
 const MainAppStack = () => {
   return (
     <Stack.Navigator
+      style={styles.container}
       screenOptions={{
         headerShown: false
       }}
@@ -23,3 +26,9 @@ const MainAppStack = () => {
     </Stack.Navigator>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+     backgroundColor: AppColors.white
+   }
+ })

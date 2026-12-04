@@ -15,9 +15,10 @@ export default HomeScreenComponent;
 
 const HomeScreen = () => {
   return (
-    <AppSaveViewComponent>
+    <AppSaveViewComponent style={{ flex: 1 }}>
       <HomeHeaderComponent />
       <FlatList
+        style={{ flex: 1 }}
         numColumns={2}
         data={products}
         keyExtractor={(item) => item.id.toString()}

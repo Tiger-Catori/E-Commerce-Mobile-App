@@ -25,7 +25,7 @@ const MainAppBottomTabs = () => {
         headerShown: false,
         tabBarActiveTintColor: AppColors.accentColor1,
         tabBarLabelStyle: styles.label,
-        tabBarStyle: IS_Android ? styles.isAndroid : styles.isIOS
+        tabBarStyle: styles.tabBarStyle
       }}
     >
       <Tab.Screen name="Home" component={HomeScreenComponent}
@@ -58,14 +58,13 @@ const MainAppBottomTabs = () => {
 
 const styles = StyleSheet.create({
   label: {
-    marginTop: vs(4),
+    marginTop: vs(-2),
     fontSize: s(12),
-    fontFamily: AppFonts.MontserratMedium
+    fontFamily: AppFonts.MontserratMedium,
   },
-  isAndroid: {
-    height: vs(80)
+  tabBarStyle: {
+    backgroundColor: AppColors.white,
+    paddingTop: vs(0),
+    marginTop: vs(0)
   },
-  isIOS: {
-    height: vs(80)
-  }
-})
+});
