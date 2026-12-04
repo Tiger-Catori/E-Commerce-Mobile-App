@@ -58,11 +58,11 @@ const styles = StyleSheet.create({
   },
   button: {
     width: '80%',
-    borderWidth: s(1),
-    borderColor: AppColors.accentColor1,
+    // borderWidth: s(1),
+    // borderColor: AppColors.accentColor1
   },
   icon: {
     marginBottom: vs(20),
-    opacity: 0.85
+    opacity: 0.8
   }
 })

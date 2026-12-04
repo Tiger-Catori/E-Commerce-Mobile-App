@@ -9,5 +9,6 @@ export const AppColors = {
   medGray: '#939393',
   borderColor: '#ccc',
   accentColor1: '#072aa9',
-  accentColor2: '#f3817e'
+  accentColor2: '#f3817e',
+  redColor: "red"
 }

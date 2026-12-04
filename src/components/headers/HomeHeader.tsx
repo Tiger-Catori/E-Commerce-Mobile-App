@@ -11,7 +11,7 @@ export default HomeHeaderComponent
 const HomeHeader = () => {
   return (
     <View style={styles.container}>
-      <MavelloLogo width={s(140)} height={s(70)} />
+      <MavelloLogo width={s(120)} height={s(60)} />
     </View>
   )
 }
