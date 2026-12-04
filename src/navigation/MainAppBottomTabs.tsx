@@ -7,6 +7,7 @@ import { StyleSheet } from "react-native";
 import { s, vs } from 'react-native-size-matters'
 import {Ionicons} from "@expo/vector-icons"
 import { IS_Android } from "../constants/constants";
+import { AppFonts } from "../styles/fonts";
 
 const Tab = createBottomTabNavigator()
 
@@ -58,7 +59,8 @@ const MainAppBottomTabs = () => {
 const styles = StyleSheet.create({
   label: {
     marginTop: vs(4),
-    fontSize: s(12)
+    fontSize: s(12),
+    fontFamily: AppFonts.MontserratMedium
   },
   isAndroid: {
     height: vs(80)
