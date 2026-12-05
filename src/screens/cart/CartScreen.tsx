@@ -9,6 +9,7 @@ import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 import AppButtonComponent from "../../components/buttons/AppButton";
 import { AppColors } from "../../styles/colors";
 import {vs, s} from 'react-native-size-matters'
+import { useNavigation } from "@react-navigation/native";
 
 const CartScreenComponent = () => {
   return (
@@ -18,6 +19,8 @@ const CartScreenComponent = () => {
 export default CartScreenComponent;
 
 const CartScreen = () => {
+  const navigation = useNavigation()
+
   return (
     <AppSaveViewComponent>
       <HomeHeaderComponent />
@@ -40,7 +43,7 @@ const CartScreen = () => {
           style={styles.button}
           backgroundColor={AppColors.accentColor1}
           textColor={AppColors.white}
-          onPress={() => navigation.navigate('Home')}
+          onPress={() => navigation.navigate("CheckoutScreen")}
         />
       </View>
     </AppSaveViewComponent>

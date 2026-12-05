@@ -3,6 +3,7 @@ import AuthStackComponent from "./AuthStack";
 import MainAppBottomTabsComponent from "./MainAppBottomTabs";
 import { StyleSheet } from "react-native";
 import { AppColors } from "../styles/colors";
+import CheckoutScreenComponent from "../screens/cart/CheckoutScreen";
 
 const Stack = createStackNavigator()
 
@@ -16,13 +17,15 @@ export default MainAppStackComponent
 const MainAppStack = () => {
   return (
     <Stack.Navigator
-      style={styles.container}
       screenOptions={{
         headerShown: false
       }}
     >
       <Stack.Screen name="AuthStack" component={AuthStackComponent}/>
-      <Stack.Screen name="MainAppBottomTabs" component={MainAppBottomTabsComponent}/>
+      <Stack.Screen name="MainAppBottomTabs" component={MainAppBottomTabsComponent} />
+      <Stack.Screen name="CheckoutScreen" options={{
+        headerShown: true
+      }} component={CheckoutScreenComponent}/>
     </Stack.Navigator>
   )
 }
