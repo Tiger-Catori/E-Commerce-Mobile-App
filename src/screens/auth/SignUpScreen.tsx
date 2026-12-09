@@ -1,5 +1,5 @@
 import AppSaveViewComponent from "../../components/views/AppSaveView"
-import { StyleSheet, Text, View } from "react-native"; // Removed Image
+import { Alert, StyleSheet, Text, View } from "react-native"; // Removed Image
 import { vs, s} from 'react-native-size-matters'
 import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 // Remove the IMAGES import
@@ -9,9 +9,32 @@ import AppTextComponent from "../../components/texts/AppText";
 import AppButtonComponent from "../../components/buttons/AppButton";
 import { AppColors } from "../../styles/colors";
 
-// 1. Import your SVG component directly
+// Import SVG component directly
 import MavelloLogo from "../../assets/images/MavelloLogo";
 import { useNavigation } from "@react-navigation/native";
+
+// 1. Form Controller Imports
+import AppTextInputControllerComponent from "../../components/inputs/AppTextInputController";
+import { useForm } from 'react-hook-form'
+import * as yup from 'yup'
+import { yupResolver } from "@hookform/resolvers/yup";
+
+// 2. Making Schema
+const schema = yup.object({
+  userName: yup.string()
+    .required("User name is required")
+    .min(5, "Your Username must be more than 5 characters"),
+  email: yup.string()
+    .email("Please enter a valid email")
+    .required("Email is required"),
+  password: yup.string()
+    .required("Password is required")
+    .min(8, "Password must be at least 8 characters long")
+})
+
+// 3. Defining the type
+type FormData = yup.InferType<typeof schema>;
+
 
 const SignUpScreenComponent = () => {
   return (
@@ -21,10 +44,16 @@ const SignUpScreenComponent = () => {
 export default SignUpScreenComponent;
 
 const SignUpScreen = () => {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [username, setUsername] = useState('')
+  // 4. init the useForm hook
+  const { control, handleSubmit } = useForm<FormData>({
+    resolver: yupResolver(schema)
+  })
   const navigation = useNavigation()
+
+  const onSignUpPress = () => {
+    Alert.alert("User Created");
+    navigation.navigate("MainAppBottomTabs");
+  }
 
   return (
     <AppSaveViewComponent style={styles.container}>
@@ -34,27 +63,28 @@ const SignUpScreen = () => {
       </View>
 
       <AppTextComponent style={styles.appName}>An E-Commerce App</AppTextComponent>
-      <AppTextInputComponent
-        value={username}
-        placeholder="Username"
-        onChangeText={setUsername}
+      <AppTextInputControllerComponent<FormData>
+        control={control}
+        name="userName"
+        placeholder="User Name"
       />
-      <AppTextInputComponent
-        value={email}
+      <AppTextInputControllerComponent<FormData>
+        control={control}
+        name="email"
         placeholder="Email"
-        onChangeText={setEmail}
+        keyboardType="email-address"
       />
-      <AppTextInputComponent
-        value={password}
+      <AppTextInputControllerComponent<FormData>
+        control={control}
+        name="password"
         placeholder="Password"
-        onChangeText={setPassword}
         secureTextEntry
       />
       <AppButtonComponent
         title="Create New Account"
         style={styles.loginButton}
         textColor={AppColors.white}
-        onPress={() => { }}
+        onPress={handleSubmit(onSignUpPress)}
       />
       <AppButtonComponent
         title="Go To Sign In"

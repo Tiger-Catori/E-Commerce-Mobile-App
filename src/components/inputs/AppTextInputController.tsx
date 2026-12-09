@@ -1,11 +1,11 @@
 import { StyleSheet, View } from "react-native"
-import {Controller} from 'react-hook-form'
+import {Control, Controller, FieldValues, Path} from 'react-hook-form'
 import AppTextInputComponent from "./AppTextInput"
 import { AppColors } from "../../styles/colors"
 import AppTextComponent from "../texts/AppText"
 import {vs, s} from 'react-native-size-matters'
 
-const AppTextInputControllerComponent = ({control, name, rules, placeholder, secureTextEntry, keyboardType}) => {
+const AppTextInputControllerComponent = <T extends FieldValues>({control, name, rules, placeholder, secureTextEntry, keyboardType} : AppTextInputControllerProps<T>) => {
   return (
     <AppTextInputController
       control={control}
@@ -19,7 +19,23 @@ const AppTextInputControllerComponent = ({control, name, rules, placeholder, sec
 }
 export default AppTextInputControllerComponent
 
-const AppTextInputController = ({control, name, rules, placeholder, secureTextEntry, keyboardType}) => {
+interface AppTextInputControllerProps<T extends FieldValues> {
+  control: Control<T>;
+  name: Path<T>;
+  rules?: object;
+  placeholder: string;
+  secureTextEntry ?: boolean;
+  keyboardType?: 'default' | "email-address" | "numeric";
+}
+
+const AppTextInputController = <T extends FieldValues>({
+  control,
+  name,
+  rules,
+  placeholder,
+  secureTextEntry,
+  keyboardType
+}: AppTextInputControllerProps<T>) => {
   return (
     <Controller
       control={control}
@@ -39,7 +55,7 @@ const AppTextInputController = ({control, name, rules, placeholder, secureTextEn
             keyboardType={keyboardType}
             style={error && styles.errorInput}
           />
-          {error && <AppTextComponent style={styles.errorMessage}>{error.message}e</AppTextComponent>}
+          {error && <AppTextComponent style={styles.errorMessage}>{error.message}</AppTextComponent>}
         </>
 
       )}
@@ -54,7 +70,7 @@ const styles = StyleSheet.create({
   errorMessage: {
     color: AppColors.redColor,
     fontSize: s(12),
-    textAlign: 'left',
+    textAlign: 'center',
     marginBottom: vs(10),
     marginTop: vs(-5)
   }
