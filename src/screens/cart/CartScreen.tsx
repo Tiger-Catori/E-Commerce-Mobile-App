@@ -12,7 +12,8 @@ import {vs, s} from 'react-native-size-matters'
 import { useNavigation } from "@react-navigation/native";
 import {useDispatch, useSelector} from 'react-redux'
 import { RootState } from "../../store/store";
-import { removeItemFromCart } from "../../store/reducers/cartSlice";
+import { addItemToCart, removeItemFromCart, removeProductFromCart } from "../../store/reducers/cartSlice";
+import { shippingFees, taxes } from "../../constants/constants";
 
 const CartScreenComponent = () => {
   return (
@@ -25,35 +26,44 @@ const CartScreen = () => {
   const navigation = useNavigation()
   const { items } = useSelector((state: RootState) => state.cartSlice)
   const dispatch = useDispatch()
-  console.log(items)
+  const totalProductsPricesSum = items.reduce((acc, item) => acc + item.sum, 0)
+  const orderTotal = Math.round((totalProductsPricesSum + taxes + shippingFees) * 100) / 100
 
   return (
     <AppSaveViewComponent>
       <HomeHeaderComponent />
-      {/*<EmptyCartComponent />*/}
-      <View style={styles.viewStyle}>
-        <FlatList
-          data={items}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({item}) => {
-            return <CartItemComponent {...item} price={item.sum}
-              onDecreasePress={() => dispatch(removeItemFromCart(item))}
+      {
+        items.length > 0 ? (
+          <View style={styles.viewStyle}>
+            <FlatList
+              data={items}
+              keyExtractor={(item) => item.id.toString()}
+              renderItem={({item}) => {
+                return <CartItemComponent {...item} price={item.sum}
+                  onIncreasePress={() => dispatch(addItemToCart(item))}
+                  onDecreasePress={() => dispatch(removeItemFromCart(item))}
+                  onDeletePress={() => dispatch(removeProductFromCart(item))}
+                />
+              }}
+              showsVerticalScrollIndicator={false}
             />
-          }}
-          showsVerticalScrollIndicator={false}
-        />
-        <TotalsViewComponent
-          itemsPrice={500}
-          orderTotal={520}
-        />
-        <AppButtonComponent
-          title='Continue'
-          style={styles.button}
-          backgroundColor={AppColors.accentColor1}
-          textColor={AppColors.white}
-          onPress={() => navigation.navigate("CheckoutScreen")}
-        />
-      </View>
+            <TotalsViewComponent
+              itemsPrice={totalProductsPricesSum}
+              orderTotal={orderTotal}
+            />
+            <AppButtonComponent
+              title='Continue'
+              style={styles.button}
+              backgroundColor={AppColors.accentColor1}
+              textColor={AppColors.white}
+              onPress={() => navigation.navigate("CheckoutScreen")}
+            />
+          </View>
+        ) : (
+            <EmptyCartComponent />
+          )
+      }
+
     </AppSaveViewComponent>
   )
 }

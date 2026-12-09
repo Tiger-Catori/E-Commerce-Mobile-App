@@ -56,16 +56,23 @@ const cartSlice = createSlice({
       }
 
 
-    }
+    },
 
-
-    // Remove product from cart (removeProductFromCart)
+    // Remove product from cart (removeProductFromCart) (deleteButton)
+    removeProductFromCart: (state, action) => {
+      state.items = state.items.filter(
+        item => item.id !== action.payload.id
+      )
+    },
 
     // Empty cart (emptyCart)
+    emptyCart: (state) => {
+      state.items = []
+    }
   }
 })
 
 
-export const { addItemToCart, removeItemFromCart} = cartSlice.actions;
+export const { addItemToCart, removeItemFromCart, removeProductFromCart} = cartSlice.actions;
 
 export default cartSlice.reducer
