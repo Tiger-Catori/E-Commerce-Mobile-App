@@ -28,14 +28,6 @@ export default function App() {
     </Provider>
   );
 
-  // return (
-  //   <SafeAreaProvider>
-  //     <StatusBar style="dark" />
-  //     <NavigationContainer>
-  //       <MainAppStackComponent />
-  //     </NavigationContainer>
-  //   </SafeAreaProvider>
-  // );
 }
 
 const styles = StyleSheet.create({

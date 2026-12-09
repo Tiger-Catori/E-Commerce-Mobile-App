@@ -6,6 +6,8 @@ import { AppColors } from "../../styles/colors"
 import AppTextInputComponent from "../../components/inputs/AppTextInput"
 import AppButtonComponent from "../../components/buttons/AppButton"
 import { IS_Android, IS_IOS } from "../../constants/constants"
+import AppTextInputControllerComponent from "../../components/inputs/AppTextInputController"
+import { useForm } from "react-hook-form"
 
 const CheckoutScreenComponent = () => {
   return <CheckoutScreen />
@@ -13,17 +15,33 @@ const CheckoutScreenComponent = () => {
 export default CheckoutScreenComponent
 
 const CheckoutScreen = () => {
+  const { control, handleSubmit } = useForm()
+
+  const saveOrder = (formData) => {
+    console.log(formData)
+  }
+
   return (
     <AppSaveViewComponent>
       <View style={styles.container}>
         <View style={styles.inputsContainer}>
-          <AppTextInputComponent placeholder="Full Name" />
-          <AppTextInputComponent placeholder="Phone Number" />
-          <AppTextInputComponent placeholder="Detailed Address"/>
+          <AppTextInputControllerComponent
+            control={control} placeholder="Full Name"
+            name={"fullName"}
+          />
+          <AppTextInputControllerComponent
+            control={control} placeholder="Phone Number"
+            name={"phoneNumber"}
+          />
+          <AppTextInputControllerComponent
+            control={control} placeholder="Detailed Address"
+            name={"detailedAddress"}
+          />
         </View>
       </View>
       <View style={styles.bottomButtonContainer}>
         <AppButtonComponent
+          onPress={handleSubmit(saveOrder)}
           title="Confirm"
           backgroundColor={AppColors.accentColor1}
 
