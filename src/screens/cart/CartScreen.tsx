@@ -10,6 +10,8 @@ import AppButtonComponent from "../../components/buttons/AppButton";
 import { AppColors } from "../../styles/colors";
 import {vs, s} from 'react-native-size-matters'
 import { useNavigation } from "@react-navigation/native";
+import {useSelector} from 'react-redux'
+import { RootState } from "../../store/store";
 
 const CartScreenComponent = () => {
   return (
@@ -20,6 +22,8 @@ export default CartScreenComponent;
 
 const CartScreen = () => {
   const navigation = useNavigation()
+  const {items} = useSelector((state: RootState) => state.cartSlice)
+  console.log(items)
 
   return (
     <AppSaveViewComponent>
@@ -27,10 +31,10 @@ const CartScreen = () => {
       {/*<EmptyCartComponent />*/}
       <View style={styles.viewStyle}>
         <FlatList
-          data={products}
+          data={items}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({item}) => {
-            return <CartItemComponent {...item} />
+            return <CartItemComponent {...item} price={item.sum} />
           }}
           showsVerticalScrollIndicator={false}
         />

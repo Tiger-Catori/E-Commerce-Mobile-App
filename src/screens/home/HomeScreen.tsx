@@ -5,6 +5,8 @@ import {vs, s} from 'react-native-size-matters'
 import { AppFonts } from "../../styles/fonts";
 import ProductCardComponent from "../../components/cards/ProductCard";
 import { products } from "../../data/products";
+import { useDispatch } from "react-redux";
+import { addItemToCart } from "../../store/reducers/cartSlice";
 
 const HomeScreenComponent = () => {
   return (
@@ -14,6 +16,8 @@ const HomeScreenComponent = () => {
 export default HomeScreenComponent;
 
 const HomeScreen = () => {
+  const dispatch = useDispatch()
+
   return (
     <AppSaveViewComponent style={{ flex: 1 }}>
       <HomeHeaderComponent />
@@ -29,7 +33,7 @@ const HomeScreen = () => {
             imageURL={item.imageURL}
             title={item.title}
             price={item.price}
-            onAddToCartPress={() => {}}
+            onAddToCartPress={() => {dispatch(addItemToCart(item))}}
           />
         )}
       />

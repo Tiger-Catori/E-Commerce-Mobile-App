@@ -3,10 +3,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import MainAppStackComponent from './src/navigation/MainAppStack';
 import { useFonts } from 'expo-font';
+import { store } from './src/store/store';
 
 // Importing fonts from the new file
 import { customFonts } from './src/styles/fonts';
 import { StatusBar } from 'expo-status-bar';
+import { Provider } from 'react-redux';
 
 export default function App() {
 
@@ -18,13 +20,22 @@ export default function App() {
   }
 
   return (
-    <SafeAreaProvider>
+    <Provider store={store}>
       <StatusBar style="dark" />
       <NavigationContainer>
         <MainAppStackComponent />
       </NavigationContainer>
-    </SafeAreaProvider>
+    </Provider>
   );
+
+  // return (
+  //   <SafeAreaProvider>
+  //     <StatusBar style="dark" />
+  //     <NavigationContainer>
+  //       <MainAppStackComponent />
+  //     </NavigationContainer>
+  //   </SafeAreaProvider>
+  // );
 }
 
 const styles = StyleSheet.create({
