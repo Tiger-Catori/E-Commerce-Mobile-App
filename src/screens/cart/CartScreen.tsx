@@ -60,8 +60,8 @@ const CartScreen = () => {
             />
           </View>
         ) : (
-            <EmptyCartComponent />
-          )
+          <EmptyCartComponent />
+        )
       }
 
     </AppSaveViewComponent>
