@@ -22,7 +22,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 // 2. Making Schema
 const schema = yup.object({
   userName: yup.string()
-    .required("User name is required")
+    .required("Username is required")
     .min(5, "Your Username must be more than 5 characters"),
   email: yup.string()
     .email("Please enter a valid email")
@@ -57,7 +57,7 @@ const SignUpScreen = () => {
 
   return (
     <AppSaveViewComponent style={styles.container}>
-      {/* 2. Render the component directly and pass width/height */}
+      {/* Rendering the image directly and pass width/height */}
       <View style={styles.logoContainer}>
         <MavelloLogo width={s(300)} height={vs(120)} />
       </View>
@@ -66,7 +66,7 @@ const SignUpScreen = () => {
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="userName"
-        placeholder="User Name"
+        placeholder="Username"
       />
       <AppTextInputControllerComponent<FormData>
         control={control}

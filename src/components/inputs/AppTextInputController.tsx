@@ -70,7 +70,9 @@ const styles = StyleSheet.create({
   errorMessage: {
     color: AppColors.redColor,
     fontSize: s(12),
-    textAlign: 'center',
+    textAlign: 'left',
+    alignSelf: 'stretch',   // ← overrides parent's alignItems: 'center'
+    width: '100%',          // ← extra safety
     marginBottom: vs(10),
     marginTop: vs(-5)
   }
