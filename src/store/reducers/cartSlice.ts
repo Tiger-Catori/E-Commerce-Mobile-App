@@ -37,9 +37,26 @@ const cartSlice = createSlice({
         })
       }
 
-    }
+    },
 
     // Remove item from cart (removeItemFromCart)
+    removeItemFromCart: (state, action) => {
+      const existingItem = state.items.find(
+        item => item.id === action.payload.id
+      )
+
+      if (existingItem && existingItem.qty != 1) {
+        existingItem.qty -= 1;
+        existingItem.sum -= action.payload.price
+
+      } else {
+        state.items = state.items.filter(
+          item => item.id !== action.payload.id
+        )
+      }
+
+
+    }
 
 
     // Remove product from cart (removeProductFromCart)
@@ -49,6 +66,6 @@ const cartSlice = createSlice({
 })
 
 
-export const { addItemToCart} = cartSlice.actions;
+export const { addItemToCart, removeItemFromCart} = cartSlice.actions;
 
 export default cartSlice.reducer

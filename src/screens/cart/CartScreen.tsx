@@ -10,8 +10,9 @@ import AppButtonComponent from "../../components/buttons/AppButton";
 import { AppColors } from "../../styles/colors";
 import {vs, s} from 'react-native-size-matters'
 import { useNavigation } from "@react-navigation/native";
-import {useSelector} from 'react-redux'
+import {useDispatch, useSelector} from 'react-redux'
 import { RootState } from "../../store/store";
+import { removeItemFromCart } from "../../store/reducers/cartSlice";
 
 const CartScreenComponent = () => {
   return (
@@ -22,7 +23,8 @@ export default CartScreenComponent;
 
 const CartScreen = () => {
   const navigation = useNavigation()
-  const {items} = useSelector((state: RootState) => state.cartSlice)
+  const { items } = useSelector((state: RootState) => state.cartSlice)
+  const dispatch = useDispatch()
   console.log(items)
 
   return (
@@ -34,7 +36,9 @@ const CartScreen = () => {
           data={items}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({item}) => {
-            return <CartItemComponent {...item} price={item.sum} />
+            return <CartItemComponent {...item} price={item.sum}
+              onDecreasePress={() => dispatch(removeItemFromCart(item))}
+            />
           }}
           showsVerticalScrollIndicator={false}
         />
