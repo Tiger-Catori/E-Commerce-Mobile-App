@@ -10,12 +10,15 @@ import { AppColors } from "../../styles/colors";
 // Importing the SVG component directly
 import MavelloLogo from "../../assets/images/MavelloLogo";
 import { useNavigation } from "@react-navigation/native";
+import {showMessage} from 'react-native-flash-message'
 
 // 1. Form Controller Imports
 import AppTextInputControllerComponent from "../../components/inputs/AppTextInputController";
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 import { yupResolver } from "@hookform/resolvers/yup";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import {auth} from "../../config/firebase"
 
 // 2. Making Schema
 const schema = yup.object({
@@ -43,7 +46,33 @@ const SignInScreen = () => {
     resolver: yupResolver(schema)
   })
   const navigation = useNavigation()
-  const onLoginPress = () => navigation.navigate("MainAppBottomTabs");
+  const onLoginPress = async (data: FormData) => {
+    console.log(data)
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        data.email,
+        data.password
+      )
+      navigation.navigate("MainAppBottomTabs")
+      console.log(userCredential)
+
+    } catch (error: any) {
+      let errorMessage = ""
+      console.log(error.code)
+      if (error.code === "auth/user-not-found") {
+        errorMessage = "User not found"
+      } else if (error.code === "auth/invalid-credential") {
+        errorMessage = "Wrong email or password"
+      } else {
+        errorMessage = "An error occurred during sign-in"
+      }
+      showMessage({
+        type: 'danger',
+        message: errorMessage
+      })
+    }
+  };
 
   return (
     <AppSaveViewComponent style={styles.container}>
