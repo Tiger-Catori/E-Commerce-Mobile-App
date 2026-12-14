@@ -18,6 +18,9 @@ import AppTextInputControllerComponent from "../../components/inputs/AppTextInpu
 import { useForm } from 'react-hook-form'
 import * as yup from 'yup'
 import { yupResolver } from "@hookform/resolvers/yup";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../config/firebase";
+import { showMessage } from "react-native-flash-message";
 
 // 2. Making Schema
 const schema = yup.object({
@@ -50,9 +53,29 @@ const SignUpScreen = () => {
   })
   const navigation = useNavigation()
 
-  const onSignUpPress = () => {
-    Alert.alert("User Created");
-    navigation.navigate("MainAppBottomTabs");
+  const onSignUpPress = async (data: FormData) => {
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password)
+      Alert.alert("User Created");
+      navigation.navigate("MainAppBottomTabs");
+      return userCredential.user
+    } catch (error: any) {
+      let errorMessage = ""
+      if (error.code === "auth/email-already-in-use") {
+        errorMessage = "This email is already in use."
+      } else if (error.code === "auth/invalid-email") {
+        errorMessage = "The email address is invalid."
+      } else if (error.code = "auth/weak-password") {
+        errorMessage = "The password is too weak."
+      } else {
+        errorMessage = "An error occurred during sign-up."
+      }
+      showMessage({
+        type: 'danger',
+        message: errorMessage
+      })
+    }
+
   }
 
   return (
@@ -102,6 +125,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: sharedPaddingHorizontal,
   },
   logoContainer: {
+    marginTop: vs(60),
     marginBottom: vs(30),
     alignItems: 'center',
     justifyContent: 'center',

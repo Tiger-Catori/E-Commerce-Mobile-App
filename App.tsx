@@ -11,7 +11,7 @@ import FlashMessage from 'react-native-flash-message';
 import { s, vs} from 'react-native-size-matters'
 
 // Match this to your Tab.Navigator tabBarStyle height
-const TAB_BAR_HEIGHT = vs(0);
+// const TAB_BAR_HEIGHT = vs(0);
 
 const Root = () => {
   const insets = useSafeAreaInsets();
@@ -25,8 +25,8 @@ const Root = () => {
 
       {/* Sibling of NavigationContainer, rendered LAST so it stacks on top */}
       <FlashMessage
-        position="bottom"
-        style={{ marginBottom: TAB_BAR_HEIGHT + insets.bottom }}
+        position="top"
+        style={{ marginTop: insets.top }}
       />
     </>
   );

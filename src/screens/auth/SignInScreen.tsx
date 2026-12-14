@@ -116,6 +116,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: sharedPaddingHorizontal,
   },
   logoContainer: {
+    marginTop: vs(60),
     marginBottom: vs(30),
     alignItems: 'center',
     justifyContent: 'center',
