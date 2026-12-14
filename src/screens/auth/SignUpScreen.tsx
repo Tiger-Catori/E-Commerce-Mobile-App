@@ -21,6 +21,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../config/firebase";
 import { showMessage } from "react-native-flash-message";
+import { useDispatch } from "react-redux";
+import {setUserData} from "../../store/reducers/userSlice"
 
 // 2. Making Schema
 const schema = yup.object({
@@ -52,13 +54,14 @@ const SignUpScreen = () => {
     resolver: yupResolver(schema)
   })
   const navigation = useNavigation()
+  const dispatch = useDispatch()
 
   const onSignUpPress = async (data: FormData) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password)
       Alert.alert("User Created");
       navigation.navigate("MainAppBottomTabs");
-      return userCredential.user
+      dispatch(setUserData(userCredential.user))
     } catch (error: any) {
       let errorMessage = ""
       if (error.code === "auth/email-already-in-use") {

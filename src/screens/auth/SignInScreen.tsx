@@ -19,6 +19,8 @@ import * as yup from 'yup'
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../config/firebase"
+import { useDispatch } from "react-redux";
+import {setUserData} from "../../store/reducers/userSlice"
 
 // 2. Making Schema
 const schema = yup.object({
@@ -46,6 +48,9 @@ const SignInScreen = () => {
     resolver: yupResolver(schema)
   })
   const navigation = useNavigation()
+
+  const dispatch = useDispatch()
+
   const onLoginPress = async (data: FormData) => {
     console.log(data)
     try {
@@ -55,7 +60,8 @@ const SignInScreen = () => {
         data.password
       )
       navigation.navigate("MainAppBottomTabs")
-      console.log(userCredential)
+      console.log(JSON.stringify(userCredential, null, 3))
+      dispatch(setUserData(userCredential.user))
 
     } catch (error: any) {
       let errorMessage = ""

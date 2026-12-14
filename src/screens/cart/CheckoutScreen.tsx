@@ -5,11 +5,18 @@ import {vs, s} from 'react-native-size-matters'
 import { AppColors } from "../../styles/colors"
 import AppTextInputComponent from "../../components/inputs/AppTextInput"
 import AppButtonComponent from "../../components/buttons/AppButton"
-import { IS_Android, IS_IOS } from "../../constants/constants"
+import { IS_Android, IS_IOS, shippingFees, taxes } from "../../constants/constants"
 import AppTextInputControllerComponent from "../../components/inputs/AppTextInputController"
 import { useForm } from "react-hook-form"
 import * as yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useDispatch, useSelector } from "react-redux"
+import { RootState } from "../../store/store"
+import { addDoc, collection, doc } from "firebase/firestore"
+import { db } from "../../config/firebase"
+import { showMessage } from "react-native-flash-message"
+import { useNavigation } from "@react-navigation/native"
+import { emptyCart } from "../../store/reducers/cartSlice"
 
 const CheckoutScreenComponent = () => {
   return <CheckoutScreen />
@@ -38,9 +45,47 @@ const CheckoutScreen = () => {
     resolver: yupResolver(schema)
   })
 
-  const saveOrder = (formData: FormData) => {
-    Alert.alert(JSON.stringify(formData))
-    console.log(formData)
+  const navigation = useNavigation()
+  const dispatch = useDispatch()
+
+  const { userData } = useSelector((state: RootState) => state.userSlice)
+  const { items } = useSelector((state: RootState) => state.cartSlice)
+  const totalProductsPricesSum = items.reduce((acc, item) => acc + item.sum, 0)
+  const totalPrice = totalProductsPricesSum + taxes + shippingFees;
+
+  console.log("=================UserData=================")
+  console.log(JSON.stringify(userData, null, 3))
+  console.log("==========================================")
+
+  const saveOrder = async(formData: FormData) => {
+    try {
+      const orderBody = {
+        ...formData,
+        items,
+        totalProductsPricesSum,
+        createdAt: new Date(),
+        totalPrice
+      }
+
+      const userOrderRef = collection(doc(db, "users", userData.uid), "orders");
+      const orderRef = await addDoc(userOrderRef, orderBody)
+
+      showMessage({
+        type: 'success',
+        message: 'Order Placed Successfully'
+      })
+      navigation.goBack()
+      console.log(formData);
+
+      dispatch(emptyCart())
+
+    } catch (error) {
+      console.error("Error saving order", error)
+      showMessage({
+        type: 'danger',
+        message: 'Error Placing Order'
+      })
+    }
   }
 
   return (
