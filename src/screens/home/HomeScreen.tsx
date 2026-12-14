@@ -4,9 +4,10 @@ import AppSaveViewComponent from "../../components/views/AppSaveView";
 import {vs, s} from 'react-native-size-matters'
 import { AppFonts } from "../../styles/fonts";
 import ProductCardComponent from "../../components/cards/ProductCard";
-import { products } from "../../data/products";
 import { useDispatch } from "react-redux";
 import { addItemToCart } from "../../store/reducers/cartSlice";
+import { useEffect, useState } from "react";
+import { getProductsData } from "../../config/dataServices";
 
 const HomeScreenComponent = () => {
   return (
@@ -17,6 +18,17 @@ export default HomeScreenComponent;
 
 const HomeScreen = () => {
   const dispatch = useDispatch()
+  const [products, setProducts] = useState([])
+
+  const fetchData = async()=> {
+    const data = await getProductsData()
+    console.log(data)
+    setProducts(data)
+  }
+
+  useEffect(() => {
+    fetchData()
+  }, [])
 
   return (
     <AppSaveViewComponent style={{ flex: 1 }}>
