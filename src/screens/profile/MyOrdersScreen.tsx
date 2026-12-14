@@ -1,9 +1,11 @@
 import { FlatList, StyleSheet } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { sharedPaddingHorizontal } from "../../styles/sharedStyles";
 import OrderItem from "../../components/cart/OrderItem";
 import AppSafeView from "../../components/views/AppSaveView";
 import HomeHeaderComponent from "../../components/headers/HomeHeader";
+import { fetchUserOrders } from "../../config/dataServices";
+import { getDateFromFireStoreTimeStampObject } from "../../helpers/dateTimeHelper";
 
 const MyOrdersScreenComponent = () => {
   return <MyOrdersScreen />
@@ -34,21 +36,33 @@ const MyOrdersScreen = () => {
     },
   ];
 
+  const [ordersList, setOrdersList] = useState([])
+  const getOrders = async() => {
+    const response = await fetchUserOrders()
+    setOrdersList(response)
+  }
+
+  useEffect(() => {
+    getOrders()
+  }, [])
+
   return (
     <AppSafeView>
       {/*<HomeHeaderComponent />*/}
       <FlatList
         contentContainerStyle={{ paddingHorizontal: sharedPaddingHorizontal }}
-        data={orderData}
+        data={ordersList}
         keyExtractor={(item, index) => item?.id.toString()}
-        renderItem={({ item }) => (
+        renderItem={({ item }) => {
+          console.log("item")
+          return (
           <OrderItem
-            date={item.date}
-            totalAmount={item.totalAmount}
+            date={getDateFromFireStoreTimeStampObject(item.createdAt)}
+            totalAmount={item.totalProductsPricesSum}
             totalPrice={item.totalPrice}
             style={{ marginBottom: 10 }}
           />
-        )}
+        )}}
       />
     </AppSafeView>
   );

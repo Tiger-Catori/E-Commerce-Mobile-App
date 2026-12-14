@@ -23,9 +23,6 @@ const ProfileScreen = () => {
       <HomeHeaderComponent />
 
       <View style={styles.profileView}>
-        <AppTextComponent style={styles.profileText}>
-          Hello, Michael
-        </AppTextComponent>
         <ProfileSectionButtonComponent
           title={"My Orders"}
           onPress={() => navigation.navigate("MyOrdersScreen")}

@@ -61,7 +61,13 @@ const SignUpScreen = () => {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password)
       Alert.alert("User Created");
       navigation.navigate("MainAppBottomTabs");
-      dispatch(setUserData(userCredential.user))
+
+      const userDataObj = {
+        uid: userCredential.user.uid
+      }
+      dispatch(setUserData(userDataObj))
+
+      dispatch(setUserData(userDataObj))
     } catch (error: any) {
       let errorMessage = ""
       if (error.code === "auth/email-already-in-use") {

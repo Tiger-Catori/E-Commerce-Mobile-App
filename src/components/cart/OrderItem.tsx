@@ -34,7 +34,7 @@ const OrderItem: FC<OrderItemProps> = ({
 }) => {
   return (
     <View style={[styles.container, style]}>
-      <AppText style={styles.title}>Order Details :</AppText>
+      <AppText style={styles.title}>Order Details</AppText>
       <View style={styles.divider} />
       <View style={styles.summaryContainer}>
         <View>
@@ -43,9 +43,8 @@ const OrderItem: FC<OrderItemProps> = ({
         </View>
         <View style={styles.amountContainer}>
           <AppTextComponent style={styles.totalAmount}>
-            {Math.abs(totalAmount).toFixed(2)} $
+            £{Math.round(totalAmount).toFixed(2)}
           </AppTextComponent>
-          <AppTextComponent style={styles.date}>{date}</AppTextComponent>
         </View>
       </View>
     </View>
@@ -61,8 +60,9 @@ const styles = StyleSheet.create({
   },
   title: {
     textTransform: "uppercase",
-    fontSize: s(16),
+    fontSize: s(18),
     marginBottom: s(5),
+    fontFamily: AppFonts.MontserratMedium,
     color: AppColors.primary,
   },
   divider: {
