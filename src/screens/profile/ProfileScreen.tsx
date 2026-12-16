@@ -7,6 +7,8 @@ import AppTextComponent from "../../components/texts/AppText";
 import {vs, s} from 'react-native-size-matters'
 import { AppFonts } from "../../styles/fonts";
 import { useNavigation } from "@react-navigation/native";
+import { SheetManager } from "react-native-actions-sheet";
+import LanguageBottomSheetComponent from "../../components/language/LanguageBottomSheet";
 
 const ProfileScreenComponent = () => {
   return (
@@ -29,11 +31,14 @@ const ProfileScreen = () => {
         />
         <ProfileSectionButtonComponent
           title={"Language"}
+          onPress={() => SheetManager.show("LANG_SHEET")}
         />
+        {/*<LanguageBottomSheetComponent />*/}
         <ProfileSectionButtonComponent
           title={"Logout"}
         />
       </View>
+      <LanguageBottomSheetComponent />
     </AppSaveViewComponent>
   )
 }
