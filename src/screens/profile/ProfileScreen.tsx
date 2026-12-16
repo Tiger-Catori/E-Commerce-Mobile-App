@@ -9,6 +9,7 @@ import { AppFonts } from "../../styles/fonts";
 import { useNavigation } from "@react-navigation/native";
 import { SheetManager } from "react-native-actions-sheet";
 import LanguageBottomSheetComponent from "../../components/language/LanguageBottomSheet";
+import { useTranslation } from "react-i18next";
 
 const ProfileScreenComponent = () => {
   return (
@@ -20,23 +21,27 @@ export default ProfileScreenComponent;
 const ProfileScreen = () => {
   const navigation = useNavigation();
 
+  const {t} = useTranslation()
+
   return (
     <AppSaveViewComponent>
       <HomeHeaderComponent />
 
       <View style={styles.profileView}>
         <ProfileSectionButtonComponent
-          title={"My Orders"}
+          title={t("profile_my_orders")}
           onPress={() => navigation.navigate("MyOrdersScreen")}
         />
         <ProfileSectionButtonComponent
-          title={"Language"}
+          title={t("profile_language")}
           onPress={() => SheetManager.show("LANG_SHEET")}
         />
         {/*<LanguageBottomSheetComponent />*/}
         <ProfileSectionButtonComponent
-          title={"Logout"}
+          title={t("profile_logout")}
+          onPress={() => {}}
         />
+        <AppTextComponent>{t("profile_welcome", { userName: "Michael" })}</AppTextComponent>
       </View>
       <LanguageBottomSheetComponent />
     </AppSaveViewComponent>

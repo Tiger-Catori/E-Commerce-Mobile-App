@@ -23,23 +23,7 @@ import { auth } from "../../config/firebase";
 import { showMessage } from "react-native-flash-message";
 import { useDispatch } from "react-redux";
 import {setUserData} from "../../store/reducers/userSlice"
-
-// 2. Making Schema
-const schema = yup.object({
-  userName: yup.string()
-    .required("Username is required")
-    .min(5, "Your Username must be more than 5 characters"),
-  email: yup.string()
-    .email("Please enter a valid email")
-    .required("Email is required"),
-  password: yup.string()
-    .required("Password is required")
-    .min(8, "Password must be at least 8 characters long")
-})
-
-// 3. Defining the type
-type FormData = yup.InferType<typeof schema>;
-
+import { useTranslation } from "react-i18next";
 
 const SignUpScreenComponent = () => {
   return (
@@ -49,6 +33,24 @@ const SignUpScreenComponent = () => {
 export default SignUpScreenComponent;
 
 const SignUpScreen = () => {
+  const {t} = useTranslation()
+
+  // 2. Making Schema
+  const schema = yup.object({
+    userName: yup.string()
+      .required(t("sign_up_username_required"))
+      .min(5, t("sign_up_username_min_length")),
+    email: yup.string()
+      .email(t("sign_up_email_invalid"))
+      .required(t("sign_up_email_required")),
+    password: yup.string()
+      .required(t("sign_up_password_required"))
+      .min(8, t("sign_up_password_min_length"))
+  })
+
+  // 3. Defining the type
+  type FormData = yup.InferType<typeof schema>;
+
   // 4. init the useForm hook
   const { control, handleSubmit } = useForm<FormData>({
     resolver: yupResolver(schema)
@@ -59,7 +61,7 @@ const SignUpScreen = () => {
   const onSignUpPress = async (data: FormData) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password)
-      Alert.alert("User Created");
+      Alert.alert(t("sign_up_success"));
       navigation.navigate("MainAppBottomTabs");
 
       const userDataObj = {
@@ -71,13 +73,13 @@ const SignUpScreen = () => {
     } catch (error: any) {
       let errorMessage = ""
       if (error.code === "auth/email-already-in-use") {
-        errorMessage = "This email is already in use."
+        errorMessage = t("sign_up_error_email_in_use")
       } else if (error.code === "auth/invalid-email") {
-        errorMessage = "The email address is invalid."
+        errorMessage = t("sign_up_error_invalid_email")
       } else if (error.code = "auth/weak-password") {
-        errorMessage = "The password is too weak."
+        errorMessage = t("sign_up_error_weak_password")
       } else {
-        errorMessage = "An error occurred during sign-up."
+        errorMessage = t("sign_up_error_default")
       }
       showMessage({
         type: 'danger',
@@ -94,32 +96,32 @@ const SignUpScreen = () => {
         <MavelloLogo width={s(300)} height={vs(120)} />
       </View>
 
-      <AppTextComponent style={styles.appName}>An E-Commerce App</AppTextComponent>
+      <AppTextComponent style={styles.appName}>{t("app_tagline")}</AppTextComponent>
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="userName"
-        placeholder="Username"
+        placeholder={t("sign_up_username_placeholder")}
       />
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="email"
-        placeholder="Email"
+        placeholder={t("sign_up_email_placeholder")}
         keyboardType="email-address"
       />
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="password"
-        placeholder="Password"
+        placeholder={t("sign_up_password_placeholder")}
         secureTextEntry
       />
       <AppButtonComponent
-        title="Create New Account"
+        title={t("sign_up_create_account_button")}
         style={styles.loginButton}
         textColor={AppColors.white}
         onPress={handleSubmit(onSignUpPress)}
       />
       <AppButtonComponent
-        title="Go To Sign In"
+        title={t("sign_up_goto_signin_button")}
         style={styles.signInButton}
         textColor={AppColors.accentColor1}
         onPress={() => navigation.navigate("SignInScreen")}
@@ -144,7 +146,8 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: s(16),
     marginBottom: vs(15),
-    color: AppColors.accentColor1
+    color: AppColors.accentColor1,
+    textAlign: 'center'
   },
   loginButton: {
     backgroundColor: AppColors.accentColor1,

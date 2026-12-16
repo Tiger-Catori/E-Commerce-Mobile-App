@@ -6,6 +6,7 @@ import { AppFonts } from "../../styles/fonts"
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { FontAwesome } from "@expo/vector-icons"
 import { FC } from "react"
+import { useTranslation } from "react-i18next"
 
 const CartItemComponent : FC<CartItemProps> = ({title, price, imageURL, qty, onDeletePress, onIncreasePress, onDecreasePress}) => {
   return (
@@ -33,6 +34,8 @@ interface CartItemProps {
 }
 
 const CartItem : FC<CartItemProps> = ({title, price, imageURL, qty, onDeletePress, onIncreasePress, onDecreasePress}) => {
+  const {t} = useTranslation()
+
   return (
     <View style={styles.container}>
       {/* Image Container */}
@@ -46,7 +49,7 @@ const CartItem : FC<CartItemProps> = ({title, price, imageURL, qty, onDeletePres
       {/* Details Container */}
       <View style={styles.detailsContainer}>
         <AppTextComponent style={styles.textTitle}>{title}</AppTextComponent>
-        <AppTextComponent style={styles.textPrice}>£{price}</AppTextComponent>
+        <AppTextComponent style={styles.textPrice}>{t("totals_currency")}{price}</AppTextComponent>
 
         <View style={styles.qtyContainer}>
           <Pressable onPress={onIncreasePress} style={styles.iconButton}>
@@ -63,7 +66,7 @@ const CartItem : FC<CartItemProps> = ({title, price, imageURL, qty, onDeletePres
       <View style={styles.deleteContainer}>
         <Pressable style={styles.deleteButton} onPress={onDeletePress}>
           <MaterialIcons name="delete-forever" size={s(20)} color={AppColors.redColor} />
-          <AppTextComponent style={styles.deleteText}>Delete</AppTextComponent>
+          <AppTextComponent style={styles.deleteText}>{t("cart_delete_button")}</AppTextComponent>
         </Pressable>
       </View>
 
@@ -81,7 +84,7 @@ const styles = StyleSheet.create({
   },
   // Image Styles
   imageContainer: {
-    flex: 1.5,
+    flex: 1.8,
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -93,7 +96,7 @@ const styles = StyleSheet.create({
 
   // Details Styles
   detailsContainer: {
-    flex: 3.5,
+    flex: 3.2,
   },
   textTitle: {
     fontSize: s(14),
@@ -110,7 +113,7 @@ const styles = StyleSheet.create({
 
   // Delete Styles
   deleteContainer: {
-    flex: 1.2,
+    flex: 1.5,
     justifyContent: 'flex-end',
     paddingEnd: s(12)
   },

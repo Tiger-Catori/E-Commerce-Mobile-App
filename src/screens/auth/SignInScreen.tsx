@@ -21,19 +21,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../config/firebase"
 import { useDispatch } from "react-redux";
 import {setUserData} from "../../store/reducers/userSlice"
-
-// 2. Making Schema
-const schema = yup.object({
-  email: yup.string()
-    .email("Please enter a valid email")
-    .required("Email is required"),
-  password: yup.string()
-    .required("Password is required")
-    .min(8, "Password must be at least 8 characters long")
-})
-
-// 3. Defining the type
-type FormData = yup.InferType<typeof schema>;
+import { useTranslation } from "react-i18next";
 
 const SignInScreenComponent = () => {
   return (
@@ -43,10 +31,26 @@ const SignInScreenComponent = () => {
 export default SignInScreenComponent;
 
 const SignInScreen = () => {
+  const {t} = useTranslation()
+
+  // 2. Making Schema
+  const schema = yup.object({
+    email: yup.string()
+      .email(t("sign_in_email_invalid"))
+      .required(t("sign_in_email_required")),
+    password: yup.string()
+      .required(t("sign_in_password_required"))
+      .min(8, t("sign_in_password_min_length"))
+  })
+
+  // 3. Defining the type
+  type FormData = yup.InferType<typeof schema>;
+
   // 4. init the useForm hook
   const { control, handleSubmit } = useForm<FormData>({
     resolver: yupResolver(schema)
   })
+
   const navigation = useNavigation()
 
   const dispatch = useDispatch()
@@ -71,11 +75,11 @@ const SignInScreen = () => {
       let errorMessage = ""
       console.log(error.code)
       if (error.code === "auth/user-not-found") {
-        errorMessage = "User not found"
+        errorMessage = t("sign_in_error_user_not_found")
       } else if (error.code === "auth/invalid-credential") {
-        errorMessage = "Wrong email or password"
+        errorMessage = t("sign_in_error_invalid_credential")
       } else {
-        errorMessage = "An error occurred during sign-in"
+        errorMessage = t("sign_in_error_default")
       }
       showMessage({
         type: 'danger',
@@ -91,27 +95,27 @@ const SignInScreen = () => {
         <MavelloLogo width={s(300)} height={vs(120)} />
       </View>
 
-      <AppTextComponent style={styles.appName}>An E-Commerce App</AppTextComponent>
+      <AppTextComponent style={styles.appName}>{t("app_tagline")}</AppTextComponent>
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="email"
-        placeholder="Email"
+        placeholder={t("sign_in_email_placeholder")}
         keyboardType="email-address"
       />
       <AppTextInputControllerComponent<FormData>
         control={control}
         name="password"
-        placeholder="Password"
+        placeholder={t("sign_in_password_placeholder")}
         secureTextEntry
       />
       <AppButtonComponent
-        title="Login"
+        title={t("sign_in_login_button")}
         style={styles.loginButton}
         textColor={AppColors.white}
         onPress={handleSubmit(onLoginPress)}
       />
       <AppButtonComponent
-        title="Sign Up"
+        title={t("sign_in_signup_button")}
         style={styles.registerButton}
         textColor={AppColors.accentColor1}
         onPress={() => navigation.navigate("SignUpScreen")}
@@ -136,7 +140,8 @@ const styles = StyleSheet.create({
   appName: {
     fontSize: s(16),
     marginBottom: vs(15),
-    color: AppColors.accentColor1
+    color: AppColors.accentColor1,
+    textAlign: 'center'
   },
   loginButton: {
     backgroundColor: AppColors.accentColor1,

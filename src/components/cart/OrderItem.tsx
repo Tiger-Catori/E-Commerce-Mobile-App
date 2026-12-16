@@ -6,6 +6,7 @@ import { commonStyles } from "../../styles/sharedStyles";
 import { s, vs } from "react-native-size-matters";
 import AppTextComponent from "../texts/AppText";
 import { AppFonts } from "../../styles/fonts";
+import { useTranslation } from "react-i18next";
 
 interface OrderItemProps {
   date: string;
@@ -32,18 +33,20 @@ const OrderItem: FC<OrderItemProps> = ({
   totalAmount,
   totalPrice,
 }) => {
+  const {t} = useTranslation()
+
   return (
     <View style={[styles.container, style]}>
-      <AppText style={styles.title}>Order Details</AppText>
+      <AppText style={styles.title}>{t("order_details_title")}</AppText>
       <View style={styles.divider} />
       <View style={styles.summaryContainer}>
         <View>
-          <AppTextComponent>Total Price: {totalPrice}</AppTextComponent>
-          <AppTextComponent>Date: {date}</AppTextComponent>
+          <AppTextComponent>{t("order_total_price")} {totalPrice}</AppTextComponent>
+          <AppTextComponent>{t("order_date")} {date}</AppTextComponent>
         </View>
         <View style={styles.amountContainer}>
           <AppTextComponent style={styles.totalAmount}>
-            £{Math.round(totalAmount).toFixed(2)}
+            {t("totals_currency")}{Math.round(totalAmount).toFixed(2)}
           </AppTextComponent>
         </View>
       </View>

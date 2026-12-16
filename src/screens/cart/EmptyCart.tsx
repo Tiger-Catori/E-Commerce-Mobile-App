@@ -6,6 +6,7 @@ import { AppColors } from '../../styles/colors';
 import AppButtonComponent from '../../components/buttons/AppButton';
 import { useNavigation } from '@react-navigation/native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 
 const EmptyCartComponent = () => {
   return <EmptyCart />
@@ -14,6 +15,7 @@ export default EmptyCartComponent;
 
 const EmptyCart = () => {
   const navigation = useNavigation()
+  const { t } = useTranslation()
 
   return (
     <View style={styles.container}>
@@ -23,10 +25,10 @@ const EmptyCart = () => {
         color={AppColors.accentColor1}
         style={styles.icon}
       />
-      <AppTextComponent style={styles.title}>Your Cart</AppTextComponent>
-      <AppTextComponent style={styles.subtitle}>Browse our products and find something you like.</AppTextComponent>
+      <AppTextComponent style={styles.title}>{t("empty_cart_title")}</AppTextComponent>
+      <AppTextComponent style={styles.subtitle}>{t("empty_cart_subtitle")}</AppTextComponent>
       <AppButtonComponent
-        title='Start Shopping'
+        title={t("start_shopping")}
         style={styles.button}
         backgroundColor={AppColors.accentColor1}
         textColor={AppColors.white}

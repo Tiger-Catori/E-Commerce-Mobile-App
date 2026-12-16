@@ -14,6 +14,7 @@ import {useDispatch, useSelector} from 'react-redux'
 import { RootState } from "../../store/store";
 import { addItemToCart, removeItemFromCart, removeProductFromCart } from "../../store/reducers/cartSlice";
 import { shippingFees, taxes } from "../../constants/constants";
+import { useTranslation } from "react-i18next";
 
 const CartScreenComponent = () => {
   return (
@@ -24,6 +25,7 @@ export default CartScreenComponent;
 
 const CartScreen = () => {
   const navigation = useNavigation()
+  const { t } = useTranslation()
   const { items } = useSelector((state: RootState) => state.cartSlice)
   const dispatch = useDispatch()
   const totalProductsPricesSum = items.reduce((acc, item) => acc + item.sum, 0)
@@ -52,7 +54,7 @@ const CartScreen = () => {
               orderTotal={orderTotal}
             />
             <AppButtonComponent
-              title='Continue'
+              title={t("cart_continue_button")}
               style={styles.button}
               backgroundColor={AppColors.accentColor1}
               textColor={AppColors.white}

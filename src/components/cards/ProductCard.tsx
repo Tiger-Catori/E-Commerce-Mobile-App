@@ -6,6 +6,7 @@ import { AppFonts } from "../../styles/fonts";
 import { Ionicons } from "@expo/vector-icons";
 import { commonStyles } from "../../styles/sharedStyles";
 import { FC } from "react";
+import { useTranslation } from "react-i18next";
 
 const ProductCardComponent :FC<ProductCardsProps> = ({onAddToCartPress, imageURL, title, price}) => {
   return (
@@ -27,6 +28,8 @@ interface ProductCardsProps {
 }
 
 const ProductCard :FC<ProductCardsProps> = ({onAddToCartPress, imageURL, title, price}) => {
+  const {t} = useTranslation()
+
   return (
     <View style={styles.container}>
       {/* Add To CartButton */}
@@ -42,7 +45,7 @@ const ProductCard :FC<ProductCardsProps> = ({onAddToCartPress, imageURL, title, 
       {/* Details */}
       <View style={styles.detailsContainer}>
         <AppTextComponent style={styles.titleText}>{title}</AppTextComponent>
-        <AppTextComponent style={styles.priceText}>£{price}</AppTextComponent>
+        <AppTextComponent style={styles.priceText}>{t("totals_currency")}{price}</AppTextComponent>
       </View>
     </View>
   )

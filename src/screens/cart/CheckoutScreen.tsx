@@ -17,30 +17,33 @@ import { db } from "../../config/firebase"
 import { showMessage } from "react-native-flash-message"
 import { useNavigation } from "@react-navigation/native"
 import { emptyCart } from "../../store/reducers/cartSlice"
+import { useTranslation } from "react-i18next"
 
 const CheckoutScreenComponent = () => {
   return <CheckoutScreen />
 }
 export default CheckoutScreenComponent
 
-const schema = yup.object({
-  fullName: yup.string()
-    .required("Name is required")
-    .min(3, "Name must be at least 3 characters"),
-
-  phoneNumber: yup.string().
-    required("Phone number is required").
-    matches(/^[0-9]+$/, "Must be only digits").
-    min(10, "Phone number must be at least 10 digits long"),
-
-  detailedAddress: yup.string()
-    .required("Address is required")
-    .min(15, "Please provide a detailed address with at least 15 characters.")
-}).required()
-
-type FormData = yup.InferType<typeof schema>
-
 const CheckoutScreen = () => {
+  const { t } = useTranslation()
+
+  const schema = yup.object({
+    fullName: yup.string()
+      .required(t("checkout_name_required"))
+      .min(3, t("checkout_name_min_length")),
+
+    phoneNumber: yup.string().
+      required(t("checkout_phone_required")).
+      matches(/^[0-9]+$/, t("checkout_phone_digits")).
+      min(10, t("checkout_phone_min_length")),
+
+    detailedAddress: yup.string()
+      .required(t("checkout_address_required"))
+      .min(15, t("checkout_address_min_length"))
+  }).required()
+
+  type FormData = yup.InferType<typeof schema>
+
   const { control, handleSubmit } = useForm({
     resolver: yupResolver(schema)
   })
@@ -75,7 +78,7 @@ const CheckoutScreen = () => {
 
       showMessage({
         type: 'success',
-        message: 'Order Placed Successfully'
+        message: t("checkout_success_message")
       })
       navigation.goBack()
       console.log(formData);
@@ -86,7 +89,7 @@ const CheckoutScreen = () => {
       console.error("Error saving order", error)
       showMessage({
         type: 'danger',
-        message: 'Error Placing Order'
+        message: t("checkout_error_message")
       })
     }
   }
@@ -96,15 +99,15 @@ const CheckoutScreen = () => {
       <View style={styles.container}>
         <View style={styles.inputsContainer}>
           <AppTextInputControllerComponent
-            control={control} placeholder="Full Name"
+            control={control} placeholder={t("checkout_fullname_placeholder")}
             name={"fullName"}
           />
           <AppTextInputControllerComponent
-            control={control} placeholder="Phone Number"
+            control={control} placeholder={t("checkout_phone_placeholder")}
             name={"phoneNumber"}
           />
           <AppTextInputControllerComponent
-            control={control} placeholder="Detailed Address"
+            control={control} placeholder={t("checkout_address_placeholder")}
             name={"detailedAddress"}
           />
         </View>
@@ -112,7 +115,7 @@ const CheckoutScreen = () => {
       <View style={styles.bottomButtonContainer}>
         <AppButtonComponent
           onPress={handleSubmit(saveOrder)}
-          title="Confirm"
+          title={t("checkout_confirm_button")}
           backgroundColor={AppColors.accentColor1}
 
         />

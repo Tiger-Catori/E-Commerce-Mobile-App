@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { s, vs } from "react-native-size-matters";
+import { useTranslation } from "react-i18next";
 
 import HomeScreenComponent from "../screens/home/HomeScreen";
 import CartScreenComponent from "../screens/cart/CartScreen";
@@ -14,24 +15,28 @@ import { AppFonts } from "../styles/fonts";
 const Tab = createBottomTabNavigator();
 
 // Reusable custom tab label
-const CustomTabLabel = ({ focused, color, label }) => (
-  <View style={styles.labelContainer}>
-    <Text style={[styles.label, { color }]}>
-      {label}
-    </Text>
+const CustomTabLabel = ({ focused, color, label }) => {
+  const { t } = useTranslation();
 
-    <View
-      style={[
-        styles.indicator,
-        {
-          backgroundColor: focused
-            ? AppColors.accentColor1
-            : "transparent",
-        },
-      ]}
-    />
-  </View>
-);
+  return (
+    <View style={styles.labelContainer}>
+      <Text style={[styles.label, { color }]}>
+        {t(label)}
+      </Text>
+
+      <View
+        style={[
+          styles.indicator,
+          {
+            backgroundColor: focused
+              ? AppColors.accentColor1
+              : "transparent",
+          },
+        ]}
+      />
+    </View>
+  );
+};
 
 const MainAppBottomTabsComponent = () => {
   return (
@@ -70,7 +75,7 @@ const MainAppBottomTabs = () => {
             <CustomTabLabel
               focused={focused}
               color={color}
-              label="Home"
+              label="tab_home"
             />
           ),
         }}
@@ -87,7 +92,7 @@ const MainAppBottomTabs = () => {
             <CustomTabLabel
               focused={focused}
               color={color}
-              label="Cart"
+              label="tab_cart"
             />
           ),
         }}
@@ -104,7 +109,7 @@ const MainAppBottomTabs = () => {
             <CustomTabLabel
               focused={focused}
               color={color}
-              label="Profile"
+              label="tab_profile"
             />
           ),
         }}

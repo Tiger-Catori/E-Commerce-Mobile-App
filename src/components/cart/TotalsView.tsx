@@ -5,6 +5,7 @@ import { AppColors } from "../../styles/colors"
 import { FC } from "react"
 import { shippingFees, taxes } from "../../constants/constants"
 import { AppFonts } from "../../styles/fonts"
+import { useTranslation } from "react-i18next"
 
 const TotalsViewComponent : FC<TotalsViewProps> = ({itemsPrice, orderTotal}) => {
   return (
@@ -22,26 +23,28 @@ interface TotalsViewProps {
 }
 
 const TotalsView : FC<TotalsViewProps> = ({itemsPrice, orderTotal}) => {
+  const {t} = useTranslation()
+
   return (
     <View style={styles.container}>
       <View style={styles.row}>
-        <AppTextComponent style={styles.textTitle}>Items Price:</AppTextComponent>
-        <AppTextComponent style={styles.textPrice}>£{itemsPrice}</AppTextComponent>
+        <AppTextComponent style={styles.textTitle}>{t("totals_items_price")}</AppTextComponent>
+        <AppTextComponent style={styles.textPrice}>{t("totals_currency")}{itemsPrice}</AppTextComponent>
       </View>
       <View style={styles.row}>
-        <AppTextComponent style={styles.textTitle}>Taxes:</AppTextComponent>
-        <AppTextComponent style={styles.textPrice}>£{itemsPrice * taxes}</AppTextComponent>
+        <AppTextComponent style={styles.textTitle}>{t("totals_taxes")}</AppTextComponent>
+        <AppTextComponent style={styles.textPrice}>{t("totals_currency")}{itemsPrice * taxes}</AppTextComponent>
       </View>
       <View style={styles.row}>
-        <AppTextComponent style={styles.textTitle}>Shipping Fee:</AppTextComponent>
-        <AppTextComponent style={styles.textPrice}>£{itemsPrice * shippingFees}</AppTextComponent>
+        <AppTextComponent style={styles.textTitle}>{t("totals_shipping_fee")}</AppTextComponent>
+        <AppTextComponent style={styles.textPrice}>{t("totals_currency")}{itemsPrice * shippingFees}</AppTextComponent>
       </View>
 
       <View style={styles.separator} />
 
       <View style={styles.row}>
-        <AppTextComponent style={styles.textTitle}>Order Total:</AppTextComponent>
-        <AppTextComponent style={styles.textPrice}>£{orderTotal}</AppTextComponent>
+        <AppTextComponent style={styles.textTitle}>{t("totals_order_total")}</AppTextComponent>
+        <AppTextComponent style={styles.textPrice}>{t("totals_currency")}{orderTotal}</AppTextComponent>
       </View>
     </View>
   )
