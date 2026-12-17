@@ -17,6 +17,8 @@ import fi from './fi.json'
 import hu from './hu.json'
 import ro from './ro.json'
 import it from './it.json'
+import hi from './hi.json'
+import ur from './ur.json'
 
 const LANGUAGES = {
   en: {
@@ -70,11 +72,17 @@ const LANGUAGES = {
   it: {
     translation: it
   },
+  hi: {
+    translation: hi
+  },
+  ur: {
+    translation: ur
+  },
 }
 
 i18n.use(initReactI18next).init({
   resources: LANGUAGES,
-  fallbackLng: "it",
+  fallbackLng: "en",
   defaultNS: ['translation'],
   react: {
     useSuspense: false

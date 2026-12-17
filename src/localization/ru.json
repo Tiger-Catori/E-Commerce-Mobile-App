@@ -69,5 +69,8 @@
 
   "order_details_title": "Детали заказа:",
   "order_total_price": "Общая цена:",
-  "order_date": "Дата:"
+  "order_date": "Дата:",
+
+  "change_language": "Изменить язык",
+  "confirm": "Подтвердить"
 }

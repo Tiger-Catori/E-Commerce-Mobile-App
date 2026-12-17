@@ -41,7 +41,7 @@ const ProfileScreen = () => {
           title={t("profile_logout")}
           onPress={() => {}}
         />
-        <AppTextComponent>{t("profile_welcome", { userName: "Michael" })}</AppTextComponent>
+        <AppTextComponent style={styles.profileText}>{t("profile_welcome", { userName: "Michael" })}</AppTextComponent>
       </View>
       <LanguageBottomSheetComponent />
     </AppSaveViewComponent>

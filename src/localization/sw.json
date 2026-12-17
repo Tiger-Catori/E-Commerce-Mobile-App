@@ -69,5 +69,8 @@
 
   "order_details_title": "Beställningsdetaljer:",
   "order_total_price": "Totalt pris:",
-  "order_date": "Datum:"
+  "order_date": "Datum:",
+
+  "change_language": "Byt språk",
+  "confirm": "Bekräfta"
 }

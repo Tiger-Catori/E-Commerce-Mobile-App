@@ -69,5 +69,8 @@
 
   "order_details_title": "Detalles del pedido:",
   "order_total_price": "Precio total:",
-  "order_date": "Fecha:"
+  "order_date": "Fecha:",
+
+  "change_language": "Cambiar idioma",
+  "confirm": "Confirmar"
 }

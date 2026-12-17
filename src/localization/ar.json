@@ -69,5 +69,8 @@
 
   "order_details_title": "تفاصيل الطلب:",
   "order_total_price": "السعر الإجمالي:",
-  "order_date": "التاريخ:"
+  "order_date": "التاريخ:",
+
+  "change_language": "تغيير اللغة",
+  "confirm": "تأكيد"
 }

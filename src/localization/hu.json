@@ -69,5 +69,8 @@
 
   "order_details_title": "Rendelés részletei:",
   "order_total_price": "Teljes ár:",
-  "order_date": "Dátum:"
+  "order_date": "Dátum:",
+
+  "change_language": "Nyelv módosítása",
+  "confirm": "Megerősítés"
 }

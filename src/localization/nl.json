@@ -69,5 +69,9 @@
 
   "order_details_title": "Bestelgegevens:",
   "order_total_price": "Totale prijs:",
-  "order_date": "Datum:"
+  "order_date": "Datum:",
+
+  "change_language": "Taal wijzigen",
+  "confirm": "Bevestigen"
+
 }

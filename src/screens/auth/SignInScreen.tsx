@@ -40,7 +40,7 @@ const SignInScreen = () => {
       .required(t("sign_in_email_required")),
     password: yup.string()
       .required(t("sign_in_password_required"))
-      .min(8, t("sign_in_password_min_length"))
+      .min(6, t("sign_in_password_min_length"))
   })
 
   // 3. Defining the type

@@ -69,5 +69,8 @@
 
   "order_details_title": "주문 상세:",
   "order_total_price": "총 가격:",
-  "order_date": "날짜:"
+  "order_date": "날짜:",
+
+  "change_language": "언어 변경",
+  "confirm": "확인"
 }

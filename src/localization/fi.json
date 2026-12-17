@@ -69,5 +69,9 @@
 
   "order_details_title": "Tilauksen tiedot:",
   "order_total_price": "Kokonaishinta:",
-  "order_date": "Päivämäärä:"
+  "order_date": "Päivämäärä:",
+
+  "change_language": "Vaihda kieli",
+  "confirm": "Vahvista"
+
 }

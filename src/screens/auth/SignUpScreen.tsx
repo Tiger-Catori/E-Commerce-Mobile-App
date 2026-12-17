@@ -45,7 +45,7 @@ const SignUpScreen = () => {
       .required(t("sign_up_email_required")),
     password: yup.string()
       .required(t("sign_up_password_required"))
-      .min(8, t("sign_up_password_min_length"))
+      .min(6, t("sign_up_password_min_length"))
   })
 
   // 3. Defining the type

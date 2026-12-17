@@ -69,5 +69,8 @@
 
   "order_details_title": "注文詳細：",
   "order_total_price": "合計金額：",
-  "order_date": "日付："
+  "order_date": "日付：",
+
+  "change_language": "言語を変更",
+  "confirm": "確認"
 }

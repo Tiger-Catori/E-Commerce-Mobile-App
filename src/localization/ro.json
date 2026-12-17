@@ -69,5 +69,9 @@
 
   "order_details_title": "Detalii comandă:",
   "order_total_price": "Preț total:",
-  "order_date": "Data:"
+  "order_date": "Data:",
+
+  "change_language": "Schimbă limba",
+  "confirm": "Confirmă"
+
 }
